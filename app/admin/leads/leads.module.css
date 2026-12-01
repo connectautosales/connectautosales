@@ -219,3 +219,27 @@
   .header, .content { padding-left: 16px; padding-right: 16px; }
   .barDay { display: none; }
 }
+
+.previewLink {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e50202;
+  text-decoration: none;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.previewLink:hover {
+  background: #fef2f2;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}

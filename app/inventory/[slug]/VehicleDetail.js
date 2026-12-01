@@ -502,6 +502,22 @@ export default function VehicleDetail({ car, settings }) {
       </div>
     </div>
 
+    {/* Phone-only bar pinned to the bottom of the screen, so calling, texting
+        or applying is always one tap away while scrolling the photos. */}
+    <div className={styles.mobileBar}>
+      <a href={`tel:${phone}`} className={styles.mobileBarCall} onClick={() => trackEvent('phone_click', { location: 'vehicle_mobile_bar', ...vehicleParams(car) })}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.44 2 2 0 0 1 3.56 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 5.55 5.55l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call
+      </a>
+      <a href={`sms:${phone}`} className={styles.mobileBarText} onClick={() => trackEvent('sms_click', { location: 'vehicle_mobile_bar', ...vehicleParams(car) })}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Text
+      </a>
+      <Link href="/financing" className={styles.mobileBarApply} onClick={() => trackEvent('finance_cta_click', { location: 'vehicle_mobile_bar', ...vehicleParams(car) })}>
+        Apply for Financing
+      </Link>
+    </div>
+
     {/* Browse Inventory CTA */}
     <div style={{
       background: '#111', padding: '40px 20px', textAlign: 'center',

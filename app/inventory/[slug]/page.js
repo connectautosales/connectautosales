@@ -283,6 +283,7 @@ export default async function VehicleDetailPage({ params }) {
           </div>
         </section>
       )}
+      <div className={styles.mobileBarSpacer} aria-hidden="true" />
     </>
   )
 }
