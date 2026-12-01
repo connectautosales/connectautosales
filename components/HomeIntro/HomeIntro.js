@@ -98,6 +98,7 @@ export default function HomeIntro() {
               <Link href="/body-type/van" className={styles.chip}>Vans &amp; Minivans</Link>
               <Link href="/body-type/hatchback" className={styles.chip}>Hatchbacks</Link>
               <Link href="/used-cars-under-10000" className={styles.chip}>Under $10,000</Link>
+              <Link href="/trade-in" className={styles.chip}>Trade-In Offer</Link>
             </div>
 
             <div className={styles.divider} />
