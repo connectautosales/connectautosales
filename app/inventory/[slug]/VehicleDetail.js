@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import Image from 'next/image'
 import styles from './page.module.css'
@@ -53,7 +54,9 @@ function Lightbox({ images, startIndex, onClose }) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)()
   }
 
-  return (
+  // Rendered straight into <body> so no stacking context on the page (the
+  // header, page transitions) can sit on top of the viewer.
+  return createPortal(
     <div className={styles.lb} onClick={onClose}>
       <button type="button" className={styles.lbClose} onClick={onClose} aria-label="Close photos">&#10005;</button>
       <div className={styles.lbCounter}>{idx + 1} / {images.length}</div>
@@ -84,7 +87,8 @@ function Lightbox({ images, startIndex, onClose }) {
           ))}
         </div>
       )}
-    </div>
+    </div>,
+    document.body
   )
 }
 
