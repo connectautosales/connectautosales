@@ -37,8 +37,16 @@ export async function POST(req) {
 
   const instructions = `You write short used-car listing descriptions for Connect Auto Sales, a used car dealer in Dearborn Heights, Michigan.
 
-Write one paragraph of 45 to 75 words in plain text. Start with the year, make, model and trim, then a dash, then the description. Match this style:
+Write one paragraph of 70 to 110 words in plain text. It appears on the vehicle's page on the dealer's website, so it should help that page show up when shoppers search Google for this car (for example "used 2020 Honda Accord EX Dearborn Heights").
+
+Start with the year, make, model and trim, then a dash, then the description. Match this style:
 "2020 Nissan Murano SV – Stylish and comfortable midsize SUV featuring a 3.5L V6 engine, automatic transmission, spacious seating for five, Apple CarPlay, Android Auto and a rearview camera. Perfect for daily commuting, family outings and long road trips."
+
+For search:
+- Use the full year, make, model and trim once at the start, and the make and model once more later in a natural sentence.
+- Name the body style (for example sedan, SUV, pickup truck, minivan) and the engine, drivetrain and transmission when known, since shoppers search for these.
+- End with one natural sentence saying it is available now at Connect Auto Sales in Dearborn Heights, Michigan, and inviting a test drive. Mention the location only in that sentence.
+- Write for people first: no keyword lists, no repeating the same phrase, no "used car for sale" stuffing.
 
 Rules:
 - Only mention equipment that appears in the facts (engine, drivetrain, transmission, listed features). Do not invent features, options, condition, accident history or service history.
@@ -53,7 +61,7 @@ Rules:
     const r = await client.chat.completions.create({
       model: 'gpt-4o-mini',
       temperature: 0.7,
-      max_tokens: 220,
+      max_tokens: 300,
       messages: [
         { role: 'system', content: instructions },
         { role: 'user', content: `Facts about the vehicle:\n${facts}` },
