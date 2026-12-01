@@ -14,6 +14,7 @@ const quickLinks = [
   { label: 'Financing',           href: '/financing' },
   { label: 'Buy Here Pay Here',   href: '/buy-here-pay-here' },
   { label: 'Warranty',            href: '/warranty' },
+  { label: 'Trade-In',            href: '/trade-in' },
   { label: 'Auction Services',    href: '/auction-services' },
   { label: 'Salvage Inspections', href: '/salvage-inspections' },
   { label: 'Buy Direct',          href: '/buy-direct' },

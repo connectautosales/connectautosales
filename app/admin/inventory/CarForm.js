@@ -128,6 +128,32 @@ export default function CarForm({ car }) {
     reader.readAsDataURL(file)
   }
 
+  const [describing,    setDescribing]    = useState(false)
+  const [describeError, setDescribeError] = useState('')
+
+  // Fills the description box with an AI draft built from this form's
+  // details. Asks before replacing text that's already there.
+  const handleDescribe = async () => {
+    setDescribeError('')
+    if (!form.make || !form.model) { setDescribeError('Enter Make and Model first.'); return }
+    if (form.description.trim() && !window.confirm('Replace the current description with a new AI draft?')) return
+    setDescribing(true)
+    try {
+      const res = await fetch('/api/admin/describe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.description) throw new Error(data.error || 'Could not write a description. Try again.')
+      setForm(p => ({ ...p, description: data.description }))
+    } catch (e) {
+      setDescribeError(e.message)
+    } finally {
+      setDescribing(false)
+    }
+  }
+
   const handleGenerate = async () => {
     if (!genFile) return
     if (!isEdit && !form.stock.trim()) { setGenError('Enter a Stock # before generating.'); return }
@@ -434,8 +460,27 @@ export default function CarForm({ car }) {
               <h3 className={styles.sectionTitle}>Description &amp; Features</h3>
             </div>
             <div className={styles.field}>
-              <label>Vehicle Description</label>
-              <textarea name="description" value={form.description} onChange={set} rows={4} placeholder="Describe the vehicle condition, history, highlights..." />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                <label style={{ marginBottom: 0 }}>Vehicle Description</label>
+                <button
+                  type="button"
+                  onClick={handleDescribe}
+                  disabled={describing}
+                  style={{
+                    background: describing ? '#f1f5f9' : '#e50202', color: describing ? '#64748b' : '#fff',
+                    border: 'none', borderRadius: 6, padding: '7px 14px', fontSize: 13, fontWeight: 700,
+                    cursor: describing ? 'default' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
+                  }}
+                >
+                  <i className={describing ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-wand-magic-sparkles'} />
+                  {describing ? 'Writing...' : 'Generate with AI'}
+                </button>
+              </div>
+              <textarea name="description" value={form.description} onChange={set} rows={4} placeholder="Describe the vehicle condition, history, highlights..." style={{ marginTop: 8 }} />
+              {describeError && <p style={{ margin: '6px 0 0', fontSize: 13, color: '#be123c' }}>{describeError}</p>}
+              <p style={{ margin: '6px 0 0', fontSize: 12, color: '#94a3b8' }}>
+                AI writes from the details above (and the VIN). Fill in Features first for a better result, and read it before saving.
+              </p>
             </div>
             <div className={styles.field} style={{ marginTop: 16 }}>
               <label>Features <span className={styles.hint}>(one per line)</span></label>

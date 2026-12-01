@@ -108,30 +108,6 @@ export default function InventoryClient({ cars }) {
         </div>
       </section>
 
-      <section className={styles.typeNav}>
-        <div className="container">
-          <div className={styles.typeNavInner}>
-            <span className={styles.typeNavLabel}>Shop by type:</span>
-            {Object.entries(BODY_TYPES).map(([slug, t]) => (
-              <Link key={slug} href={`/body-type/${slug}`} className={styles.typeNavLink}>
-                {t.label}
-              </Link>
-            ))}
-            <Link href="/used-cars-under-10000" className={styles.typeNavLink}>Under $10,000</Link>
-          </div>
-          {makes.length > 0 && (
-            <div className={styles.typeNavInner}>
-              <span className={styles.typeNavLabel}>Shop by make:</span>
-              {makes.map((m) => (
-                <Link key={m.slug} href={`/make/${m.slug}`} className={styles.typeNavLink}>
-                  {m.name}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
       <div className={styles.statsBar}>
         <div className="container">
           <div className={styles.statsInner}>
@@ -177,6 +153,30 @@ export default function InventoryClient({ cars }) {
               <button className={styles.clearBtn} onClick={() => { setSearch(''); setTitleFilter('all') }}>
                 Clear Filters
               </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className={styles.typeNav}>
+        <div className="container">
+          <div className={styles.typeNavInner}>
+            <span className={styles.typeNavLabel}>Shop by type:</span>
+            {Object.entries(BODY_TYPES).map(([slug, t]) => (
+              <Link key={slug} href={`/body-type/${slug}`} className={styles.typeNavLink}>
+                {t.label}
+              </Link>
+            ))}
+            <Link href="/used-cars-under-10000" className={styles.typeNavLink}>Under $10,000</Link>
+          </div>
+          {makes.length > 0 && (
+            <div className={styles.typeNavInner}>
+              <span className={styles.typeNavLabel}>Shop by make:</span>
+              {makes.map((m) => (
+                <Link key={m.slug} href={`/make/${m.slug}`} className={styles.typeNavLink}>
+                  {m.name}
+                </Link>
+              ))}
             </div>
           )}
         </div>

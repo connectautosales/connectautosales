@@ -20,6 +20,7 @@ function Lightbox({ images, startIndex, onClose }) {
   const [idx, setIdx] = useState(startIndex)
   const prev = useCallback(() => setIdx(i => (i - 1 + images.length) % images.length), [images.length])
   const next = useCallback(() => setIdx(i => (i + 1) % images.length), [images.length])
+  const touch = useRef(null)
 
   useEffect(() => {
     const onKey = (e) => {
@@ -28,69 +29,57 @@ function Lightbox({ images, startIndex, onClose }) {
       else if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    // Keep the page behind from scrolling while the viewer is open.
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+    }
   }, [prev, next, onClose])
 
+  // One-finger swipe changes photo. Two fingers are left to the browser so
+  // shoppers can pinch-zoom into details; no swiping while zoomed in.
+  const onTouchStart = (e) => {
+    touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null
+  }
+  const onTouchEnd = (e) => {
+    const t = touch.current
+    touch.current = null
+    if (!t || images.length < 2) return
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return
+    const dx = e.changedTouches[0].clientX - t.x
+    const dy = e.changedTouches[0].clientY - t.y
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)()
+  }
+
   return (
-    <div style={{
-      position: 'fixed', inset: 0, zIndex: 9999,
-      background: 'rgba(0,0,0,0.94)',
-      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-    }} onClick={onClose}>
-      {/* Close */}
-      <button onClick={onClose} style={{
-        position: 'absolute', top: 20, right: 24,
-        background: 'none', border: 'none', color: '#fff',
-        fontSize: 32, cursor: 'pointer', lineHeight: 1, zIndex: 2,
-      }}>&#10005;</button>
+    <div className={styles.lb} onClick={onClose}>
+      <button type="button" className={styles.lbClose} onClick={onClose} aria-label="Close photos">&#10005;</button>
+      <div className={styles.lbCounter}>{idx + 1} / {images.length}</div>
 
-      {/* Counter */}
-      <div style={{
-        position: 'absolute', top: 24, left: '50%', transform: 'translateX(-50%)',
-        color: '#aaa', fontSize: 13, fontWeight: 600, zIndex: 2,
-      }}>{idx + 1} / {images.length}</div>
-
-      {/* Main image */}
-      <div style={{ position: 'relative', width: '100%', maxWidth: 1000, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 80px' }}
-        onClick={e => e.stopPropagation()}>
-        <img
-          src={images[idx]}
-          alt=""
-          style={{ maxWidth: '100%', maxHeight: '80vh', objectFit: 'contain', borderRadius: 4 }}
-        />
+      <div
+        className={styles.lbStage}
+        onClick={e => e.stopPropagation()}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        <img src={images[idx]} alt={`Photo ${idx + 1} of ${images.length}`} className={styles.lbImg} />
         {images.length > 1 && (
           <>
-            <button onClick={prev} style={{
-              position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)',
-              background: 'rgba(255,255,255,0.12)', border: 'none', borderRadius: '50%',
-              width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#fff', fontSize: 22, cursor: 'pointer',
-            }}>&#8249;</button>
-            <button onClick={next} style={{
-              position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
-              background: 'rgba(255,255,255,0.12)', border: 'none', borderRadius: '50%',
-              width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#fff', fontSize: 22, cursor: 'pointer',
-            }}>&#8250;</button>
+            <button type="button" className={`${styles.lbNav} ${styles.lbPrev}`} onClick={prev} aria-label="Previous photo">&#8249;</button>
+            <button type="button" className={`${styles.lbNav} ${styles.lbNext}`} onClick={next} aria-label="Next photo">&#8250;</button>
           </>
         )}
       </div>
 
-      {/* Thumb strip */}
       {images.length > 1 && (
-        <div onClick={e => e.stopPropagation()} style={{
-          display: 'flex', gap: 6, padding: '0 24px 20px',
-          overflowX: 'auto', maxWidth: '100%',
-        }}>
+        <div className={styles.lbThumbs} onClick={e => e.stopPropagation()}>
           {images.map((src, i) => (
-            <button key={i} onClick={() => setIdx(i)} style={{
-              flexShrink: 0, width: 64, height: 48, padding: 0, border: 'none',
-              borderRadius: 4, overflow: 'hidden', cursor: 'pointer',
-              outline: i === idx ? '2px solid #e50202' : '2px solid transparent',
-              opacity: i === idx ? 1 : 0.55,
-              transition: 'opacity 0.15s, outline 0.15s',
-            }}>
-              <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <button key={i} type="button" onClick={() => setIdx(i)}
+              className={`${styles.lbThumb} ${i === idx ? styles.lbThumbActive : ''}`}
+              aria-label={`Show photo ${i + 1}`}>
+              <img src={src} alt="" />
             </button>
           ))}
         </div>
@@ -412,6 +401,9 @@ export default function VehicleDetail({ car, settings }) {
             {/* RIGHT SIDEBAR */}
             <div className={styles.sidebar}>
               <AvailabilityForm car={car} name={tidy(`${car.year} ${car.make} ${car.model}${car.trim ? ' ' + car.trim : ''}`)} />
+              <Link href="/trade-in" className={styles.tradeInLink} onClick={() => trackEvent('trade_in_click', { location: 'vehicle_detail', ...vehicleParams(car) })}>
+                Have a car to trade in? Get an offer ›
+              </Link>
               <div className={styles.sidebarCard}>
                 <div className={styles.priceBadgeRow}>
                   <span className={styles.greatPriceBadge}>

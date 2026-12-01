@@ -14,6 +14,7 @@ const staticRoutes = [
   { url: '/inventory',          priority: 0.9,  changeFrequency: 'daily'  },
   { url: '/financing',          priority: 0.8,  changeFrequency: 'monthly' },
   { url: '/warranty',           priority: 0.8,  changeFrequency: 'monthly' },
+  { url: '/trade-in',           priority: 0.7,  changeFrequency: 'monthly' },
   { url: '/auction-services',   priority: 0.7,  changeFrequency: 'monthly' },
   { url: '/salvage-inspections',priority: 0.7,  changeFrequency: 'monthly' },
   { url: '/buy-direct',         priority: 0.7,  changeFrequency: 'monthly' },

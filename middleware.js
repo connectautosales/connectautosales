@@ -11,6 +11,7 @@ const RATE_LIMITED_ROUTES = [
   '/api/test-drive',
   '/api/transport',
   '/api/inspection',
+  '/api/trade-in',
 ]
 
 const LIMIT = 5       // max requests
