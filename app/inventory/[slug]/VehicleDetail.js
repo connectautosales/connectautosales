@@ -379,12 +379,6 @@ export default function VehicleDetail({ car, settings }) {
                   SCHEDULE A TEST DRIVE
                 </button>
               </div>
-              <p className={styles.tradeInLine}>
-                Have a trade-in?{' '}
-                <Link href="/trade-in" onClick={() => trackEvent('trade_in_click', { location: 'vehicle_cta_row', ...vehicleParams(car) })}>
-                  Get an offer ›
-                </Link>
-              </p>
 
               {/* Damage Photos */}
               {damagePhotos.length > 0 && (

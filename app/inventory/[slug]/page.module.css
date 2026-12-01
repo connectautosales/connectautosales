@@ -1272,20 +1272,3 @@
   background: #1e293b;
   transform: translateY(-1px);
 }
-
-/* Small "Have a trade-in?" line under the Call / Text / Test Drive buttons */
-.tradeInLine {
-  margin: -14px 0 28px;
-  font-size: 14px;
-  color: #475569;
-}
-
-.tradeInLine a {
-  color: #e50202;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.tradeInLine a:hover {
-  text-decoration: underline;
-}
