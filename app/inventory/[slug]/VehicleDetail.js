@@ -5,6 +5,8 @@ import Image from 'next/image'
 import styles from './page.module.css'
 import TestDriveModal from '@/app/components/TestDriveModal'
 import { trackEvent, vehicleParams } from '@/lib/analytics'
+import AvailabilityForm from '@/components/AvailabilityForm/AvailabilityForm'
+import { tidy } from '@/lib/makeUtils'
 
 function parseImages(val) {
   if (!val) return []
@@ -409,6 +411,7 @@ export default function VehicleDetail({ car, settings }) {
 
             {/* RIGHT SIDEBAR */}
             <div className={styles.sidebar}>
+              <AvailabilityForm car={car} name={tidy(`${car.year} ${car.make} ${car.model}${car.trim ? ' ' + car.trim : ''}`)} />
               <div className={styles.sidebarCard}>
                 <div className={styles.priceBadgeRow}>
                   <span className={styles.greatPriceBadge}>

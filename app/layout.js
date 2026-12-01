@@ -4,6 +4,7 @@ import { Outfit } from 'next/font/google'
 import Script from 'next/script'
 import Header from '@/components/Header/Header'
 import Footer from '@/components/Footer/Footer'
+import MobileContactBar from '@/components/MobileContactBar/MobileContactBar'
 import SessionWrapper from '@/components/SessionWrapper'
 import { SettingsProvider } from '@/context/SettingsContext'
 import VisitorTracker from '@/app/components/VisitorTracker'
@@ -150,6 +151,7 @@ export default async function RootLayout({ children }) {
             {!isAdmin && <Header />}
             <main><PageTransition>{children}</PageTransition></main>
             {!isAdmin && <Footer />}
+            {!isAdmin && <MobileContactBar />}
           </SettingsProvider>
         </SessionWrapper>
       </body>

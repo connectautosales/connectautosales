@@ -1,0 +1,60 @@
+.bar,
+.spacer {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  .call,
+  .text,
+  .apply {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .call {
+    flex: 1;
+    background: #0f172a;
+    color: #fff;
+  }
+
+  .text {
+    flex: 1;
+    background: #fff;
+    color: #0f172a;
+    border: 1.5px solid #0f172a;
+  }
+
+  .apply {
+    flex: 1.6;
+    background: #e50202;
+    color: #fff;
+  }
+
+  /* Sits after the footer so the last lines of the page stay above the bar */
+  .spacer {
+    display: block;
+    height: 72px;
+  }
+}
