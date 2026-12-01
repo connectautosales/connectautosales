@@ -1244,21 +1244,48 @@
   .lbNext { right: 8px; }
 }
 
+/* Sidebar trade-in button: navy, so it stands apart from the red buttons */
 .tradeInLink {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   margin: -4px 0 16px;
-  padding: 12px 16px;
-  border: 1px dashed #d1d5db;
-  border-radius: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
   font-size: 14px;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 600;
+  color: #fff;
   text-decoration: none;
   text-align: center;
-  background: #fff;
+  background: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.tradeInLink strong {
+  font-weight: 800;
+  color: #fecaca;
 }
 
 .tradeInLink:hover {
-  border-color: #e50202;
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* Small "Have a trade-in?" line under the Call / Text / Test Drive buttons */
+.tradeInLine {
+  margin: -14px 0 28px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.tradeInLine a {
   color: #e50202;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tradeInLine a:hover {
+  text-decoration: underline;
 }

@@ -23,7 +23,7 @@ const FAQS = [
   { q:'Do I need good credit to get approved?', a:'No! We work with all credit types including bad credit, no credit, and first-time buyers. Our network of lenders specializes in helping everyone get approved.' },
   { q:'How long does approval take?', a:'Most applications receive a response within 24-48 hours. In many cases we can get you pre-approved the same day.' },
   { q:'Can I finance a rebuilt title vehicle?', a:'Yes, we offer financing options for rebuilt title vehicles. Terms may vary based on the lender and vehicle condition.' },
-  { q:'Can I trade in my current vehicle?', a:'Absolutely! We accept trade-ins. The value of your trade-in can be applied toward your down payment.' },
+  { q:'Can I trade in my current vehicle?', a:'Absolutely! We accept trade-ins. The value of your trade-in can be applied toward your down payment.', link: { href:'/trade-in', text:'Want an offer on your trade first? Enter your VIN here.' } },
   { q:'Can I use my own bank or credit union?', a:'Yes, you are welcome to arrange your own financing through your bank or credit union. We will work with any lender you choose.' },
   { q:'Can I apply online?', a:'Yes! You can complete our full financing application online right here. Our team will follow up with you shortly after submission.' },
 ]
@@ -763,7 +763,17 @@ export default function FinancingPage() {
                       {openFaq === i ? <line x1="5" y1="12" x2="19" y2="12"/> : <><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></>}
                     </svg>
                   </button>
-                  <p className={`${styles.faqA} ${openFaq === i ? '' : styles.faqACollapsed}`}>{f.a}</p>
+                  <p className={`${styles.faqA} ${openFaq === i ? '' : styles.faqACollapsed}`}>
+                    {f.a}
+                    {f.link && (
+                      <>
+                        {' '}
+                        <Link href={f.link.href} onClick={() => trackEvent('trade_in_click', { location: 'financing_faq' })} style={{ color: '#e50202', fontWeight: 700 }}>
+                          {f.link.text}
+                        </Link>
+                      </>
+                    )}
+                  </p>
                 </div>
               ))}
             </div>
