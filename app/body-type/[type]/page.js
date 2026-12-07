@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
   const { count, minPrice } = await getInventoryStats({ types: cfg.types })
   const title = count > 1 && minPrice
     ? { absolute: `${count} Used ${cfg.label} for Sale in Dearborn Heights, MI from ${formatPrice(minPrice)}` }
-    : cfg.title
+    : { absolute: cfg.title }
   return {
     title,
     description: cfg.description,

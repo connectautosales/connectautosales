@@ -171,8 +171,11 @@ export async function generateMetadata({ params }) {
   // The price is what a shopper scans for in search results, so it goes in the
   // title. "absolute" skips the site-wide "| Connect Auto Sales" suffix to keep
   // the title short enough not to be cut off.
+  // Long names (e.g. "Silverado 3500HD Diesel Crew Cab Dually") drop the
+  // location so the name and price aren't cut off.
+  const full = `${name} - ${price} | Dearborn Heights, MI`
   const title = price
-    ? { absolute: `${name} - ${price} | Dearborn Heights, MI` }
+    ? { absolute: full.length <= 65 ? full : `${name} - ${price}` }
     : `${name} for Sale in Dearborn Heights, MI`
   const description = [
     `${name} for sale in Dearborn Heights, MI${price ? ` for ${price}` : ''}.`,

@@ -44,7 +44,7 @@ export async function generateMetadata() {
   const fees = await getFees()
   const description = `State-certified Michigan salvage vehicle inspections in Dearborn Heights. ${money(totalOf(fees))} covers the mechanic inspection, salvage inspection and paperwork for your rebuilt title.`
   return {
-    title: 'Michigan Salvage Vehicle Inspection in Dearborn Heights',
+    title: { absolute: 'Michigan Salvage Vehicle Inspection | Dearborn Heights' },
     description,
     alternates: { canonical: '/salvage-inspections' },
     openGraph: {

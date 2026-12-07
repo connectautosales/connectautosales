@@ -7,7 +7,7 @@ import { OG_IMAGE } from '@/lib/seo'
 const LIVE = ['available', 'pending', 'coming_soon']
 
 export const metadata = {
-  title: 'Shop Used Cars by Body Type in Dearborn Heights, MI',
+  title: 'Shop Used Cars by Body Type',
   description:
     'Shop our used inventory by body type — SUVs, sedans, trucks, minivans and hatchbacks for sale in Dearborn Heights, Michigan. Financing and warranty options available.',
   alternates: { canonical: '/body-type' },

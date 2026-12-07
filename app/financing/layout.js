@@ -1,7 +1,7 @@
 import { OG_IMAGE } from '@/lib/seo'
 
 export const metadata = {
-  title: 'Auto Financing in Dearborn Heights, MI - All Credit Welcome',
+  title: { absolute: 'Auto Financing for All Credit | Dearborn Heights, MI' },
   description: 'Get approved for auto financing at Connect Auto Sales in Dearborn Heights, Michigan. Bad credit, no credit and first-time buyers welcome. Apply online in minutes.',
   alternates: { canonical: '/financing' },
   openGraph: {
