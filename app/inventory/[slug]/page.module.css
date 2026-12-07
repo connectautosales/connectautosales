@@ -1296,3 +1296,11 @@
 .tradeInLine a:hover {
   text-decoration: underline;
 }
+
+/* "Is this car still available?" form: only where the sidebar sits beside
+   the photos. Once it stacks underneath (phones, small tablets) it's hidden. */
+@media (max-width: 900px) {
+  .availabilityDesktop {
+    display: none;
+  }
+}
