@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import styles from './HomeIntro.module.css'
+import { HOURS } from '@/lib/hours'
 
 const faqs = [
   {
@@ -120,7 +121,7 @@ export default function HomeIntro() {
               Dearborn Heights, MI 48125
             </p>
             <p className={styles.sideText}>
-              Mon&ndash;Fri: 10AM&ndash;6PM<br />
+              Mon&ndash;Fri: {HOURS.weekdays}<br />
               Sat: 10AM&ndash;4PM<br />
               Sun: Closed
             </p>

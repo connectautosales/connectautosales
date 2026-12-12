@@ -6,6 +6,7 @@ import styles from './page.module.css'
 import { OG_IMAGE } from '@/lib/seo'
 import { getInventoryStats, formatPrice, MOTORCYCLE_MAKES } from '@/lib/inventoryStats'
 import { CITIES, CITY_SLUGS, DEALER_ADDRESS } from '@/lib/cities'
+import { HOURS, HOURS_SENTENCE } from '@/lib/hours'
 
 const LIVE = ['available', 'pending', 'coming_soon']
 const SHOW = 12
@@ -76,7 +77,7 @@ export default async function CityPage({ params }) {
     ...city.faqs,
     {
       q: `What are your hours for ${city.name} buyers?`,
-      a: 'Monday to Friday 10AM to 6PM and Saturday 10AM to 4PM. We are closed on Sunday.',
+      a: HOURS_SENTENCE,
     },
   ]
   const faqSchema = {
@@ -154,7 +155,7 @@ export default async function CityPage({ params }) {
                 {`${city.miles} from ${city.name}, ${city.drive} by car.`}
               </p>
               <p className={styles.sideText}>
-                Mon&ndash;Fri: 10AM&ndash;6PM<br />
+                Mon&ndash;Fri: {HOURS.weekdays}<br />
                 Sat: 10AM&ndash;4PM<br />
                 Sun: Closed
               </p>

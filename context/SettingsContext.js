@@ -11,7 +11,7 @@ const defaultSettings = {
   state: 'MI',
   zip: '48125',
   mapLink: '',
-  hoursMF: '10AM–6PM',
+  hoursMF: '10AM–5PM',
   hoursSat: '10AM–4PM',
   hoursSun: 'Closed',
   facebook: 'https://facebook.com/connectautosales',

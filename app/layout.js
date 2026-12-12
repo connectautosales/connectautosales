@@ -11,6 +11,7 @@ import VisitorTracker from '@/app/components/VisitorTracker'
 import PageTransition from '@/app/components/PageTransition'
 import { headers } from 'next/headers'
 import { OG_IMAGE } from '@/lib/seo'
+import { HOURS } from '@/lib/hours'
 
 const outfit = Outfit({ subsets: ['latin'], display: 'swap' })
 
@@ -69,14 +70,14 @@ const businessSchema = {
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '10:00',
-      closes: '18:00',
+      opens: HOURS.weekdayOpen,
+      closes: HOURS.weekdayClose,
     },
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: 'Saturday',
-      opens: '10:00',
-      closes: '16:00',
+      opens: HOURS.saturdayOpen,
+      closes: HOURS.saturdayClose,
     },
   ],
   sameAs: [

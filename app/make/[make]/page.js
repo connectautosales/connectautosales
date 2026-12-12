@@ -8,6 +8,7 @@ import { BODY_TYPES } from '@/lib/bodyTypes'
 import {
   COMMON_MAKES, MAKE_NAMES, MAKE_NOTES, MIN_INDEXED, getCarsByMake, getLiveMakes, tidy,
 } from '@/lib/makes'
+import { HOURS } from '@/lib/hours'
 
 export const revalidate = 3600
 
@@ -154,7 +155,7 @@ export default async function MakePage({ params }) {
                 Dearborn Heights, MI 48125
               </p>
               <p className={styles.sideText}>
-                Mon&ndash;Fri: 10AM&ndash;6PM<br />
+                Mon&ndash;Fri: {HOURS.weekdays}<br />
                 Sat: 10AM&ndash;4PM<br />
                 Sun: Closed
               </p>

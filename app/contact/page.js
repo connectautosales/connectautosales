@@ -171,7 +171,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.hoursDivider} />
                 <div className={styles.hoursRows}>
-                  <div className={styles.hoursRow}><span>Mon – Fri</span><span>{s.hoursMF || '10AM–6PM'}</span></div>
+                  <div className={styles.hoursRow}><span>Mon – Fri</span><span>{s.hoursMF || '10AM–5PM'}</span></div>
                   <div className={styles.hoursRow}><span>Sat</span><span>{s.hoursSat || '10AM–4PM'}</span></div>
                   <div className={styles.hoursRow}><span>Sun</span><span>{s.hoursSun || 'Closed'}</span></div>
                 </div>
