@@ -9,6 +9,7 @@ import {
   COMMON_MAKES, MAKE_NAMES, MAKE_NOTES, MIN_INDEXED, getCarsByMake, getLiveMakes, tidy,
 } from '@/lib/makes'
 import { HOURS } from '@/lib/hours'
+import { CITIES } from '@/lib/cities'
 
 export const revalidate = 3600
 
@@ -22,6 +23,9 @@ async function load(slug) {
   return { cars, name }
 }
 
+// Keep titles inside what Google shows; long make names drop the suffix.
+const fit = (title, name) => (title.length <= 65 ? title : `Used ${name} for Sale in Dearborn Heights, MI`)
+
 const list = (items) =>
   items.length <= 2 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 
@@ -34,11 +38,11 @@ export async function generateMetadata({ params }) {
   const min = prices.length ? Math.min(...prices) : null
   const path = `/make/${slug}`
   const title = cars.length >= MIN_INDEXED && min
-    ? { absolute: `${cars.length} Used ${name} for Sale in Dearborn Heights, MI from ${formatPrice(min)}` }
-    : { absolute: `Used ${name} for Sale in Dearborn Heights, MI | Connect Auto Sales` }
+    ? { absolute: fit(`Used ${name} for Sale in Dearborn Heights, MI | ${cars.length} from ${formatPrice(min)}`, name) }
+    : { absolute: fit(`Used ${name} for Sale in Dearborn Heights, MI | Connect Auto Sales`, name) }
   const models = [...new Set(cars.map((c) => tidy(c.model)))].slice(0, 4)
   const description = cars.length
-    ? `Used ${name} for sale in Dearborn Heights, MI: ${list(models)}. Real prices online, financing for all credit types and warranty options at Connect Auto Sales.`
+    ? `Used ${name} for sale in Dearborn Heights, MI, near Dearborn: ${list(models)}. Real prices online, financing for all credit types and warranty options at Connect Auto Sales.`
     : `Looking for a used ${name} near Dearborn Heights, MI? See what is in stock at Connect Auto Sales, with financing for all credit types and warranty options.`
   return {
     title,
@@ -185,6 +189,13 @@ export default async function MakePage({ params }) {
               </div>
             </>
           )}
+
+          <h3 className={styles.sideTitle} style={{ marginTop: 32 }}>Areas we serve</h3>
+          <div className={styles.nearby}>
+            {Object.entries(CITIES).map(([s, c]) => (
+              <Link key={s} href={`/used-cars/${s}`} className={styles.chip}>{`Used cars near ${c.name}`}</Link>
+            ))}
+          </div>
         </div>
       </section>
     </>

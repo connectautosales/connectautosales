@@ -7,6 +7,7 @@ import { OG_IMAGE } from '@/lib/seo'
 import { getInventoryStats, formatPrice, MOTORCYCLE_MAKES } from '@/lib/inventoryStats'
 import { CITIES, CITY_SLUGS, DEALER_ADDRESS } from '@/lib/cities'
 import { HOURS, HOURS_SENTENCE } from '@/lib/hours'
+import { getLiveMakes, MIN_INDEXED } from '@/lib/makes'
 
 const LIVE = ['available', 'pending', 'coming_soon']
 const SHOW = 12
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }) {
   const { count, minPrice } = await getInventoryStats()
   const path = `/used-cars/${slug}`
   const title = count > 1 && minPrice
-    ? { absolute: `${count} Used Cars for Sale near ${city.name}, MI from ${formatPrice(minPrice)}` }
+    ? { absolute: `Used Cars near ${city.name}, MI | ${count} for Sale from ${formatPrice(minPrice)}` }
     : { absolute: `Used Cars for Sale near ${city.name}, MI | Connect Auto Sales` }
   const description = `Used cars, SUVs and trucks for sale ${city.miles} from ${city.name}, MI at Connect Auto Sales in Dearborn Heights. Real prices online, financing for all credit types and warranty options.`
   return {
@@ -72,9 +73,14 @@ export default async function CityPage({ params }) {
   const underTen = prices.filter((p) => p < 10000).length
   const directions = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${city.name}, MI`)}&destination=${encodeURIComponent(`Connect Auto Sales, ${DEALER_ADDRESS}`)}`
   const others = Object.entries(CITIES).filter(([s]) => s !== slug)
+  const makes = (await getLiveMakes()).filter((m) => m.count >= MIN_INDEXED)
 
   const faqs = [
     ...city.faqs,
+    {
+      q: `Can I get a trade-in offer before driving over from ${city.name}?`,
+      a: 'Yes. Send us your VIN, mileage and any known issues through our online trade-in form and we will get back to you with an offer you can put toward any car on the lot.',
+    },
     {
       q: `What are your hours for ${city.name} buyers?`,
       a: HOURS_SENTENCE,
@@ -210,6 +216,10 @@ export default async function CityPage({ params }) {
               </div>
             ))}
           </div>
+          <p className={styles.body}>
+            Ready to price your trade?{' '}
+            <Link href="/trade-in" className={styles.link}>Get a trade-in offer</Link>.
+          </p>
 
           <h3 className={styles.sideTitle} style={{ marginTop: 40 }}>Shop by body type</h3>
           <div className={styles.chips}>
@@ -219,6 +229,17 @@ export default async function CityPage({ params }) {
             <Link href="/body-type/van" className={styles.chip}>Vans &amp; Minivans</Link>
             <Link href="/used-cars-under-10000" className={styles.chip}>Under $10,000</Link>
           </div>
+
+          {makes.length > 0 && (
+            <>
+              <h3 className={styles.sideTitle} style={{ marginTop: 32 }}>Shop by make</h3>
+              <div className={styles.chips}>
+                {makes.map((m) => (
+                  <Link key={m.slug} href={`/make/${m.slug}`} className={styles.chip}>{`Used ${m.make} (${m.count})`}</Link>
+                ))}
+              </div>
+            </>
+          )}
 
           <h3 className={styles.sideTitle} style={{ marginTop: 32 }}>We also serve</h3>
           <div className={styles.nearby}>
