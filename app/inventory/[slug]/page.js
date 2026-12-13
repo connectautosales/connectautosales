@@ -173,12 +173,22 @@ export async function generateMetadata({ params }) {
   // the title short enough not to be cut off.
   // Long names (e.g. "Silverado 3500HD Diesel Crew Cab Dually") drop the
   // location so the name and price aren't cut off.
-  const full = `${name} - ${price} | Dearborn Heights, MI`
-  const title = price
-    ? { absolute: full.length <= 65 ? full : `${name} - ${price}` }
-    : `${name} for Sale in Dearborn Heights, MI`
+  // Shoppers search "2020 honda accord for sale dearborn", so "for Sale" and
+  // the city stay in the title whenever they fit; the longest fallback keeps
+  // the name and price.
+  const options = price
+    ? [
+        `${name} for Sale - ${price} | Dearborn Heights, MI`,
+        `${name} for Sale - ${price} | Dearborn Heights`,
+        `${name} - ${price} | Dearborn Heights, MI`,
+        `${name} - ${price} | Dearborn Heights`,
+        `${name} for Sale - ${price}`,
+        `${name} - ${price}`,
+      ]
+    : [`${name} for Sale in Dearborn Heights, MI`, `${name} for Sale`, name]
+  const title = { absolute: options.find((t) => t.length <= 65) || options[options.length - 1] }
   const description = [
-    `${name} for sale in Dearborn Heights, MI${price ? ` for ${price}` : ''}.`,
+    `Used ${name} for sale in Dearborn Heights, MI, near Dearborn${price ? `, for ${price}` : ''}.`,
     [miles, car.titleType === 'rebuilt' ? 'rebuilt title' : 'clean title'].filter(Boolean).join(', ') + '.',
     'Financing for all credit types and warranty options. Call (313) 413-3400.',
   ].join(' ')

@@ -238,7 +238,7 @@ export default function VehicleDetail({ car, settings }) {
                   {currentPhoto ? (
                     <Image
                       src={currentPhoto}
-                      alt={`${car.year} ${car.make} ${car.model}`}
+                      alt={`${tidy(`${car.year} ${car.make} ${car.model}${car.trim ? ' ' + car.trim : ''}`)} for sale in Dearborn Heights, MI - photo ${photoIndex + 1}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 60vw"
                       priority
